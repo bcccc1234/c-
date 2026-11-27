@@ -1,0 +1,8 @@
+# 编译产物
+*.exe
+*.o
+*.obj
+
+# 编辑器 / IDE
+.vscode/
+*.swp
