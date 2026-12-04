@@ -270,4 +270,69 @@ TEST(ExecutorTest, should_return_y_plus_100_given_100_times_M)
     ASSERT_EQ(target, executor->Query());
 }
 
+// ---------------- 以下是 F（加速）指令的用例 ----------------
+
+TEST(ExecutorTest, should_return_y_plus_2_given_command_is_FM_and_facing_is_N)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'N'}));
+
+    executor->Execute("FM");
+
+    const Pose target({0, 2, 'N'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorTest, should_keep_fast_state_across_multiple_execute_calls)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'N'}));
+
+    executor->Execute("M");   // 普通状态：走 1 格
+    executor->Execute("F");   // 打开加速
+    executor->Execute("M");   // 加速状态：走 2 格
+
+    const Pose target({0, 3, 'N'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorTest, should_turn_fast_off_given_FMF)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'N'}));
+
+    executor->Execute("FMF");  // 开 → 走 2 格 → 关
+    executor->Execute("M");    // 已恢复正常，只走 1 格
+
+    const Pose target({0, 3, 'N'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorTest, should_return_same_pose_given_command_is_F_only)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({2, 3, 'W'}));
+
+    executor->Execute("F");
+
+    const Pose target({2, 3, 'W'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorTest, should_move_then_turn_left_given_command_is_FL)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'N'}));
+
+    executor->Execute("FL");
+
+    const Pose target({0, 1, 'W'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorTest, should_move_then_turn_right_given_command_is_FR)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'N'}));
+
+    executor->Execute("FR");
+
+    const Pose target({0, 1, 'E'});
+    ASSERT_EQ(target, executor->Query());
+}
+
 }  // namespace adas

@@ -1,95 +1,56 @@
 #include "car.h"
 
+#include <memory>
 #include <new>
+
+#include "Command.hpp"
+#include "PoseHandler.hpp"
 
 namespace adas
 {
     namespace
     {
+        // ExecutorImpl 现在只做两件事：解析命令字符串、调度命令对象
+        // 车的数据和动作全部交给 PoseHandler
         class ExecutorImpl final : public Executor
         {
         public:
-            explicit ExecutorImpl(const Pose &pose) noexcept : m_pose(pose) {}
+            explicit ExecutorImpl(const Pose &pose) noexcept : m_poseHandler(pose) {}
             ~ExecutorImpl() noexcept override = default;
 
             void Execute(const std::string &command) noexcept override;
             Pose Query(void) const noexcept override;
 
         private:
-            Pose m_pose;
+            PoseHandler m_poseHandler;
         };
+
         void ExecutorImpl::Execute(const std::string &command) noexcept
         {
-            for(const auto& cmd : command)//size_t i=0;i<command.size();i++
+            for (const auto &cmd : command)
             {
-                if(cmd=='M')
+                std::unique_ptr<ICommand> cmder;
+
+                if (cmd == 'M')      cmder = std::make_unique<MoveCommand>();
+                else if (cmd == 'L') cmder = std::make_unique<TurnLeftCommand>();
+                else if (cmd == 'R') cmder = std::make_unique<TurnRightCommand>();
+                else if (cmd == 'F') cmder = std::make_unique<FastCommand>();
+
+                if (cmder)
                 {
-                    if(m_pose.heading=='E')
-                    {
-                        m_pose.x++;
-                    }
-                    else if(m_pose.heading=='W')
-                    {
-                        m_pose.x--;
-                    }
-                    else if(m_pose.heading=='N')
-                    {
-                        m_pose.y++;
-                    }
-                    else if(m_pose.heading=='S')
-                    {
-                        m_pose.y--;
-                    }
+                    cmder->DoOperate(m_poseHandler);
                 }
-                else if(cmd=='L')
-                {
-                    if(m_pose.heading=='E')
-                    {
-                        m_pose.heading='N';
-                    }
-                    else if(m_pose.heading=='W')
-                    {
-                        m_pose.heading='S';
-                    }
-                    else if(m_pose.heading=='N')
-                    {
-                        m_pose.heading='W';
-                    }
-                    else if(m_pose.heading=='S')
-                    {
-                        m_pose.heading='E';
-                    }
-                }
-                else if(cmd=='R')
-                {
-                    if(m_pose.heading=='E')
-                    {
-                        m_pose.heading='S';
-                    }
-                    else if(m_pose.heading=='W')
-                    {
-                        m_pose.heading='N';
-                    }
-                    else if(m_pose.heading=='N')
-                    {
-                        m_pose.heading='E';
-                    }
-                    else if(m_pose.heading=='S')
-                    {
-                        m_pose.heading='W';
-                    }
-                }  
             }
         }
 
         Pose ExecutorImpl::Query(void) const noexcept
         {
-            return m_pose;
+            return m_poseHandler.Query();
         }
+    }
 
-    } 
     Executor *Executor::NewExecutor(const Pose &pose) noexcept
     {
         return new (std::nothrow) ExecutorImpl(pose);
     }
-} 
+}
