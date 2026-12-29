@@ -15,7 +15,10 @@ namespace adas
         class ExecutorImpl final : public Executor
         {
         public:
-            explicit ExecutorImpl(const Pose &pose) noexcept : m_poseHandler(pose) {}
+            explicit ExecutorImpl(const Pose &pose, CarType type) noexcept
+                : m_poseHandler(pose), m_carType(type)
+            {
+            }
             ~ExecutorImpl() noexcept override = default;
 
             void Execute(const std::string &command) noexcept override;
@@ -23,11 +26,13 @@ namespace adas
 
         private:
             PoseHandler m_poseHandler;
+            CarType m_carType{CarType::Normal};
         };
 
         void ExecutorImpl::Execute(const std::string &command) noexcept
         {
-            const auto cmders = Singleton<CmderFactory>::Instance().GetCmders(command);
+            const auto cmders =
+                Singleton<CmderFactory>::Instance().GetCmders(command, m_carType);
 
             std::for_each(
                 cmders.begin(),
@@ -41,8 +46,8 @@ namespace adas
         }
     }
 
-    Executor *Executor::NewExecutor(const Pose &pose) noexcept
+    Executor *Executor::NewExecutor(const Pose &pose, CarType type) noexcept
     {
-        return new (std::nothrow) ExecutorImpl(pose);
+        return new (std::nothrow) ExecutorImpl(pose, type);
     }
 }

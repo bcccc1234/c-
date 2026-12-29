@@ -10,11 +10,19 @@ namespace adas
         char heading;
     };
 
+    // 车型：不同车型的指令语义不同（见大作业要求）
+    enum class CarType
+    {
+        Normal,
+        Bus,
+        SportsCar
+    };
+
     class Executor
     {
     public:
-        
-        static Executor *NewExecutor(const Pose &pose = {0, 0, 'N'}) noexcept;
+        static Executor *NewExecutor(const Pose &pose = {0, 0, 'N'},
+                                     CarType type = CarType::Normal) noexcept;
         Executor() = default;
         virtual ~Executor() = default;
         Executor(const Executor &) = delete;

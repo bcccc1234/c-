@@ -15,25 +15,22 @@ namespace adas
     using CmderList = std::list<Cmder>;
 
     // 指令工厂：把“字符 -> 命令”的映射收拢到 command 层，全程序只建一份
+    // 不同车型使用不同的映射表
     class CmderFactory final
     {
     public:
-        CmderFactory() noexcept = default;
+        CmderFactory() noexcept;
         ~CmderFactory() noexcept = default;
 
         CmderFactory(const CmderFactory &) = delete;
         CmderFactory &operator=(const CmderFactory &) = delete;
 
-        // 传入指令字符集，返回待执行指令列表
-        CmderList GetCmders(const std::string &commands) const noexcept;
+        // 传入指令字符集和车型，返回待执行指令列表
+        CmderList GetCmders(const std::string &commands, CarType type) const noexcept;
 
     private:
-        const std::unordered_map<char, Cmder> m_cmderMap{
-            {'M', MoveCommand()},
-            {'L', TurnLeftCommand()},
-            {'R', TurnRightCommand()},
-            {'F', FastCommand()},
-            {'B', ReverseCommand()},
-        };
+        const std::unordered_map<char, Cmder> m_normalMap;
+        const std::unordered_map<char, Cmder> m_busMap;
+        const std::unordered_map<char, Cmder> m_sportsCarMap;
     };
 }

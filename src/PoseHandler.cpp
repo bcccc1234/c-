@@ -30,16 +30,22 @@ namespace adas
     {
     }
 
-    void PoseHandler::Forward() noexcept
+    void PoseHandler::Forward(int steps) noexcept
     {
-        m_x += kDx[m_heading];
-        m_y += kDy[m_heading];
+        for (int i = 0; i < steps; ++i)
+        {
+            m_x += kDx[m_heading];
+            m_y += kDy[m_heading];
+        }
     }
 
-    void PoseHandler::Backward() noexcept
+    void PoseHandler::Backward(int steps) noexcept
     {
-        m_x -= kDx[m_heading];
-        m_y -= kDy[m_heading];
+        for (int i = 0; i < steps; ++i)
+        {
+            m_x -= kDx[m_heading];
+            m_y -= kDy[m_heading];
+        }
     }
 
     void PoseHandler::TurnLeft() noexcept

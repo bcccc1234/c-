@@ -480,4 +480,239 @@ TEST(ExecutorReverseTest, should_return_facing_E_given_BLLLL_and_facing_is_E)
     ASSERT_EQ(target, executor->Query());
 }
 
+// ---------------- 以下是 Bus 车型的用例 ----------------
+
+TEST(ExecutorBusTest, should_return_x_plus_1_given_M_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::Bus));
+
+    executor->Execute("M");
+
+    const Pose target({1, 0, 'E'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorBusTest, should_move_then_turn_left_given_L_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::Bus));
+
+    executor->Execute("L");
+
+    const Pose target({1, 0, 'N'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorBusTest, should_move_then_turn_right_given_R_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::Bus));
+
+    executor->Execute("R");
+
+    const Pose target({1, 0, 'S'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorBusTest, should_return_x_plus_2_given_FM_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::Bus));
+
+    executor->Execute("FM");
+
+    const Pose target({2, 0, 'E'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorBusTest, should_return_x_minus_1_given_BM_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::Bus));
+
+    executor->Execute("BM");
+
+    const Pose target({-1, 0, 'E'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorBusTest, should_backward_then_turn_right_given_BL_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::Bus));
+
+    executor->Execute("BL");
+
+    const Pose target({-1, 0, 'S'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorBusTest, should_backward_then_turn_left_given_BR_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::Bus));
+
+    executor->Execute("BR");
+
+    const Pose target({-1, 0, 'N'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorBusTest, should_backward_2_given_BFM_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::Bus));
+
+    executor->Execute("BFM");
+
+    const Pose target({-2, 0, 'E'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorBusTest, should_backward_2_then_turn_right_given_BFL_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::Bus));
+
+    executor->Execute("BFL");
+
+    const Pose target({-2, 0, 'S'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorBusTest, should_move_2_then_turn_left_given_FL_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::Bus));
+
+    executor->Execute("FL");
+
+    const Pose target({2, 0, 'N'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+// ---------------- 以下是 SportsCar 车型的用例 ----------------
+
+TEST(ExecutorSportsCarTest, should_return_x_plus_2_given_M_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::SportsCar));
+
+    executor->Execute("M");
+
+    const Pose target({2, 0, 'E'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorSportsCarTest, should_turn_left_then_move_given_L_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::SportsCar));
+
+    executor->Execute("L");
+
+    const Pose target({0, 1, 'N'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorSportsCarTest, should_turn_right_then_move_given_R_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::SportsCar));
+
+    executor->Execute("R");
+
+    const Pose target({0, -1, 'S'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorSportsCarTest, should_return_x_plus_4_given_FM_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::SportsCar));
+
+    executor->Execute("FM");
+
+    const Pose target({4, 0, 'E'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorSportsCarTest, should_return_x_minus_2_given_BM_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::SportsCar));
+
+    executor->Execute("BM");
+
+    const Pose target({-2, 0, 'E'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorSportsCarTest, should_turn_right_then_backward_given_BL_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::SportsCar));
+
+    executor->Execute("BL");
+
+    const Pose target({0, 1, 'S'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorSportsCarTest, should_turn_left_then_backward_given_BR_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::SportsCar));
+
+    executor->Execute("BR");
+
+    const Pose target({0, -1, 'N'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorSportsCarTest, should_move_turn_move_given_FL_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::SportsCar));
+
+    executor->Execute("FL");
+
+    const Pose target({1, 1, 'N'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorSportsCarTest, should_backward_turn_right_backward_given_BFL_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::SportsCar));
+
+    executor->Execute("BFL");
+
+    const Pose target({-1, 1, 'S'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorSportsCarTest, should_backward_turn_left_backward_given_BFR_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::SportsCar));
+
+    executor->Execute("BFR");
+
+    const Pose target({-1, -1, 'N'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorSportsCarTest, should_return_x_minus_4_given_BFM_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(
+        Executor::NewExecutor({0, 0, 'E'}, CarType::SportsCar));
+
+    executor->Execute("BFM");
+
+    const Pose target({-4, 0, 'E'});
+    ASSERT_EQ(target, executor->Query());
+}
+
 }  // namespace adas
