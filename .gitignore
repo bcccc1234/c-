@@ -2,6 +2,7 @@
 *.exe
 *.o
 *.obj
+build/
 
 # 编辑器 / IDE
 .vscode/
