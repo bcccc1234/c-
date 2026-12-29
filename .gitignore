@@ -3,6 +3,7 @@
 *.o
 *.obj
 build/
+reports/
 
 # 编辑器 / IDE
 .vscode/
