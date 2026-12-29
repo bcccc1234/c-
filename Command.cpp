@@ -1,27 +1,4 @@
 #include "Command.hpp"
 
-namespace adas
-{
-    void MoveCommand::DoOperate(PoseHandler &poseHandler) const noexcept
-    {
-        if (poseHandler.IsFast()) poseHandler.Move();   // 加速：先走一格
-        poseHandler.Move();                             // 正常：再走一格
-    }
-
-    void TurnLeftCommand::DoOperate(PoseHandler &poseHandler) const noexcept
-    {
-        if (poseHandler.IsFast()) poseHandler.Move();
-        poseHandler.TurnLeft();
-    }
-
-    void TurnRightCommand::DoOperate(PoseHandler &poseHandler) const noexcept
-    {
-        if (poseHandler.IsFast()) poseHandler.Move();
-        poseHandler.TurnRight();
-    }
-
-    void FastCommand::DoOperate(PoseHandler &poseHandler) const noexcept
-    {
-        poseHandler.Fast();
-    }
-}
+// 函数式改造后，命令的实现已经以内联 lambda 的形式放在 Command.hpp 里，
+// 这个文件暂时没有需要定义的函数了。

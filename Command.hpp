@@ -4,35 +4,67 @@
 
 namespace adas
 {
-    // 命令接口：所有命令只需要一个 PoseHandler，就能完成动作
-    class ICommand
+    // 函数对象：每个命令类重载 operator()，对象可以像函数一样被调用
+    class MoveCommand final
     {
     public:
-        virtual ~ICommand() = default;
-        virtual void DoOperate(PoseHandler &poseHandler) const noexcept = 0;
+        void operator()(PoseHandler &poseHandler) const noexcept
+        {
+            if (poseHandler.IsFast())
+            {
+                if (poseHandler.IsReverse()) poseHandler.Backward();
+                else                         poseHandler.Forward();
+            }
+            if (poseHandler.IsReverse()) poseHandler.Backward();
+            else                         poseHandler.Forward();
+        }
     };
 
-    class MoveCommand final : public ICommand
+    class TurnLeftCommand final
     {
     public:
-        void DoOperate(PoseHandler &poseHandler) const noexcept override;
+        void operator()(PoseHandler &poseHandler) const noexcept
+        {
+            if (poseHandler.IsFast())
+            {
+                if (poseHandler.IsReverse()) poseHandler.Backward();
+                else                         poseHandler.Forward();
+            }
+            if (poseHandler.IsReverse()) poseHandler.TurnRight();
+            else                         poseHandler.TurnLeft();
+        }
     };
 
-    class TurnLeftCommand final : public ICommand
+    class TurnRightCommand final
     {
     public:
-        void DoOperate(PoseHandler &poseHandler) const noexcept override;
+        void operator()(PoseHandler &poseHandler) const noexcept
+        {
+            if (poseHandler.IsFast())
+            {
+                if (poseHandler.IsReverse()) poseHandler.Backward();
+                else                         poseHandler.Forward();
+            }
+            if (poseHandler.IsReverse()) poseHandler.TurnLeft();
+            else                         poseHandler.TurnRight();
+        }
     };
 
-    class TurnRightCommand final : public ICommand
+    class FastCommand final
     {
     public:
-        void DoOperate(PoseHandler &poseHandler) const noexcept override;
+        void operator()(PoseHandler &poseHandler) const noexcept
+        {
+            poseHandler.Fast();
+        }
     };
 
-    class FastCommand final : public ICommand
+    class ReverseCommand final
     {
     public:
-        void DoOperate(PoseHandler &poseHandler) const noexcept override;
+        void operator()(PoseHandler &poseHandler) const noexcept
+        {
+            poseHandler.Reverse();
+        }
     };
 }

@@ -30,10 +30,16 @@ namespace adas
     {
     }
 
-    void PoseHandler::Move() noexcept
+    void PoseHandler::Forward() noexcept
     {
         m_x += kDx[m_heading];
         m_y += kDy[m_heading];
+    }
+
+    void PoseHandler::Backward() noexcept
+    {
+        m_x -= kDx[m_heading];
+        m_y -= kDy[m_heading];
     }
 
     void PoseHandler::TurnLeft() noexcept
@@ -51,9 +57,19 @@ namespace adas
         m_speed = !m_speed;
     }
 
+    void PoseHandler::Reverse() noexcept
+    {
+        m_reverse = !m_reverse;
+    }
+
     bool PoseHandler::IsFast() const noexcept
     {
         return m_speed;
+    }
+
+    bool PoseHandler::IsReverse() const noexcept
+    {
+        return m_reverse;
     }
 
     Pose PoseHandler::Query() const noexcept

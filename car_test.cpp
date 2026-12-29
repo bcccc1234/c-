@@ -335,4 +335,149 @@ TEST(ExecutorTest, should_move_then_turn_right_given_command_is_FR)
     ASSERT_EQ(target, executor->Query());
 }
 
+// ---------------- 以下是 B（倒车）指令的用例 ----------------
+
+TEST(ExecutorReverseTest, should_return_x_minus_1_given_BM_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'E'}));
+
+    executor->Execute("BM");
+
+    const Pose target({-1, 0, 'E'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorReverseTest, should_return_facing_S_given_BL_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'E'}));
+
+    executor->Execute("BL");
+
+    const Pose target({0, 0, 'S'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorReverseTest, should_return_facing_N_given_BR_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'E'}));
+
+    executor->Execute("BR");
+
+    const Pose target({0, 0, 'N'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorReverseTest, should_return_x_minus_2_given_BFM_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'E'}));
+
+    executor->Execute("BFM");
+
+    const Pose target({-2, 0, 'E'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorReverseTest, should_return_x_minus_1_and_facing_S_given_BFL_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'E'}));
+
+    executor->Execute("BFL");
+
+    const Pose target({-1, 0, 'S'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorReverseTest, should_return_x_minus_1_and_facing_N_given_BFR_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'E'}));
+
+    executor->Execute("BFR");
+
+    const Pose target({-1, 0, 'N'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorReverseTest, should_return_y_plus_1_given_BBM_and_facing_is_N)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'N'}));
+
+    executor->Execute("BBM");   // B 两次取消倒车状态，恢复前进
+
+    const Pose target({0, 1, 'N'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorReverseTest, should_return_y_plus_1_given_FFM_and_facing_is_N)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'N'}));
+
+    executor->Execute("FFM");   // F 两次取消加速状态
+
+    const Pose target({0, 1, 'N'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorReverseTest, should_keep_pose_given_B_only)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({2, 3, 'W'}));
+
+    executor->Execute("B");
+
+    const Pose target({2, 3, 'W'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorReverseTest, should_keep_pose_given_BB_only)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({2, 3, 'W'}));
+
+    executor->Execute("BB");
+
+    const Pose target({2, 3, 'W'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorReverseTest, should_keep_reverse_across_execute_calls)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'E'}));
+
+    executor->Execute("B");
+    executor->Execute("M");
+
+    const Pose target({-1, 0, 'E'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorReverseTest, should_combine_reverse_and_fast_across_execute_calls)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'E'}));
+
+    executor->Execute("B");
+    executor->Execute("F");
+    executor->Execute("L");
+
+    const Pose target({-1, 0, 'S'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorReverseTest, should_return_x_minus_2_given_BMM_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'E'}));
+
+    executor->Execute("BMM");
+
+    const Pose target({-2, 0, 'E'});
+    ASSERT_EQ(target, executor->Query());
+}
+
+TEST(ExecutorReverseTest, should_return_facing_E_given_BLLLL_and_facing_is_E)
+{
+    std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'E'}));
+
+    executor->Execute("BLLLL");   // 倒车状态下 L 是右转，转四次回到 E
+
+    const Pose target({0, 0, 'E'});
+    ASSERT_EQ(target, executor->Query());
+}
+
 }  // namespace adas

@@ -2,7 +2,7 @@
 setlocal
 
 echo [1/2] Building car_test.exe ...
-g++ -std=c++17 -Wall -Wextra car_test.cpp car.cpp PoseHandler.cpp Command.cpp -lgtest -lgtest_main -o car_test.exe
+g++ -std=c++17 -Wall -Wextra car_test.cpp car.cpp PoseHandler.cpp Command.cpp CmderFactory.cpp -lgtest -lgtest_main -o car_test.exe
 if errorlevel 1 (
     echo.
     echo Build FAILED.

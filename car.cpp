@@ -1,17 +1,17 @@
 #include "car.h"
 
-#include <memory>
+#include <algorithm>
 #include <new>
 
-#include "Command.hpp"
+#include "CmderFactory.hpp"
 #include "PoseHandler.hpp"
+#include "Singleton.hpp"
 
 namespace adas
 {
     namespace
     {
-        // ExecutorImpl 现在只做两件事：解析命令字符串、调度命令对象
-        // 车的数据和动作全部交给 PoseHandler
+        // ExecutorImpl 只做两件事：取指令列表、按顺序执行
         class ExecutorImpl final : public Executor
         {
         public:
@@ -27,20 +27,12 @@ namespace adas
 
         void ExecutorImpl::Execute(const std::string &command) noexcept
         {
-            for (const auto &cmd : command)
-            {
-                std::unique_ptr<ICommand> cmder;
+            const auto cmders = Singleton<CmderFactory>::Instance().GetCmders(command);
 
-                if (cmd == 'M')      cmder = std::make_unique<MoveCommand>();
-                else if (cmd == 'L') cmder = std::make_unique<TurnLeftCommand>();
-                else if (cmd == 'R') cmder = std::make_unique<TurnRightCommand>();
-                else if (cmd == 'F') cmder = std::make_unique<FastCommand>();
-
-                if (cmder)
-                {
-                    cmder->DoOperate(m_poseHandler);
-                }
-            }
+            std::for_each(
+                cmders.begin(),
+                cmders.end(),
+                [this](const Cmder &cmder) noexcept { cmder(m_poseHandler); });
         }
 
         Pose ExecutorImpl::Query(void) const noexcept
